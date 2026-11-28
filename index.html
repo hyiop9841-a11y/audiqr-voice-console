@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>AudiQR Local Voice Console</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1220;--panel:#151f31;--panel2:#101827;--line:#2b3a52;--muted:#a6b4c9;--text:#f3f6fc;--blue:#82a6ff;--green:#57d6a0;--amber:#f2c36d;--red:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a2c4a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;padding:26px}
+main{max-width:980px;margin:auto}.head{display:flex;align-items:center;gap:14px;margin-bottom:22px}.logo{width:48px;height:48px;border-radius:15px;background:#22375a;display:grid;place-items:center;font-size:24px}.eyebrow{color:#9bb7ff;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800}h1{font-size:clamp(27px,4vw,38px);margin:1px 0}h2{font-size:19px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.sub{margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:linear-gradient(160deg,#18243a,#131c2b);border:1px solid var(--line);border-radius:17px;padding:20px;margin:14px 0;box-shadow:0 16px 45px #0002}.wide{grid-column:1/-1}label{display:block;font-weight:650;margin:13px 0 7px}input,select,textarea{width:100%;border:1px solid #3a4b67;background:#0d1727;color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;min-height:43px}textarea{min-height:104px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:10px;background:var(--blue);color:#0b1425;font-weight:750;padding:11px 15px;cursor:pointer}button.secondary{background:#2b3b56;color:#f1f5ff}button.warn{background:#624a2c;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}.status{margin-top:12px;padding:11px 13px;background:#0d1727;border:1px solid #293951;border-radius:10px;color:#cbd8ec;min-height:43px;overflow-wrap:anywhere}.status.ok{border-color:#28694f;color:#a8f1d0}.status.bad{border-color:#754343;color:#ffc0c0}.status.wait{border-color:#6d572d;color:#f8dfa7}.pill{display:inline-block;border:1px solid #3b506f;border-radius:999px;padding:3px 9px;color:#b8cbeb;font-size:12px;margin-left:5px}.note{border-left:3px solid var(--amber);background:#29251c;color:#f3dfb4;padding:11px 13px;border-radius:7px;font-size:13px;margin-top:13px}.tiny{font-size:12px;color:var(--muted)}.range{display:flex;align-items:center;gap:10px}.range input{padding:0}.footer{font-size:12px;color:#8798b3;margin:22px 0}.hidden{display:none}a{color:#a9c0ff}
+@media(max-width:700px){body{padding:14px}.grid,.row{grid-template-columns:1fr}.card{padding:16px}.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<main>
+<header class="head">
+ <div class="logo">🔊</div><div><div class="eyebrow">GitHub Pages + local bridge</div><h1>AudiQR Local Voice Console</h1><p class="sub">A local-network utility for Yarsa Tech AudiQR / eSpeaker devices</p></div>
+</header>
+
+<section class="grid">
+ <div class="card">
+  <h2>1. Local bridge</h2>
+  <p class="muted">The bridge runs on your Windows laptop and lets this website make permitted requests to your local network.</p>
+  <label for="bridge">Bridge address</label><input id="bridge" value="http://127.0.0.1:8765">
+  <div class="btns"><button id="bridgeCheck">Check bridge</button></div>
+  <div id="bridgeStatus" class="status">Not checked yet. Start the Windows bridge first.</div>
+ </div>
+ <div class="card">
+  <h2>2. Device connection</h2>
+  <p class="muted">Enter the eSpeaker's IP address on your shop Wi-Fi (not its setup hotspot address unless that is where it currently lives).</p>
+  <label for="ip">AudiQR / eSpeaker local IP</label><input id="ip" placeholder="192.168.1.50" inputmode="decimal">
+  <label for="ports">Ports to check</label><input id="ports" value="80,443,8080,8000,5000,1883,8883">
+  <div class="btns"><button id="probe">Check device</button></div>
+  <div id="deviceStatus" class="status">Waiting for an IP address.</div>
+ </div>
+
+ <div class="card wide">
+  <h2>3. Nepali announcement</h2>
+  <p class="muted">Preview uses the Nepali voice installed in your browser/Windows. This preview plays on your laptop, not automatically on the speaker.</p>
+  <label for="message">Text to speak</label>
+  <textarea id="message">नमस्ते! हाम्रो पसलमा स्वागत छ। आउनुभएकोमा धन्यवाद।</textarea>
+  <div class="row">
+   <div><label for="language">Voice language</label><select id="language"><option value="ne-NP" selected>Nepali (Nepal)</option><option value="hi-IN">Hindi (India)</option><option value="en-US">English (US)</option></select></div>
+   <div><label for="voice">Available system voice</label><select id="voice"><option value="">Loading voices…</option></select></div>
+  </div>
+  <div class="row">
+   <div><label for="rate">Speed <span id="rateText">1.0×</span></label><input id="rate" type="range" min=".65" max="1.35" step=".05" value="1"></div>
+   <div><label for="pitch">Pitch <span id="pitchText">1.0</span></label><input id="pitch" type="range" min=".7" max="1.3" step=".05" value="1"></div>
+  </div>
+  <div class="btns"><button id="speak">▶ Preview on laptop</button><button id="pause" class="secondary">Pause</button><button id="resume" class="secondary">Resume</button><button id="stop" class="warn">Stop</button></div>
+  <div id="ttsStatus" class="status">Ready.</div>
+ </div>
+
+ <div class="card">
+  <h2>4. Optional audio upload</h2>
+  <p class="muted">Choose an MP3/WAV file if you have one. The bridge can forward raw bytes only if your speaker's documented API accepts that format.</p>
+  <label for="audioFile">Audio file</label><input id="audioFile" type="file" accept="audio/*">
+  <label for="contentType">Content type sent to device</label><select id="contentType"><option value="audio/mpeg">audio/mpeg (MP3)</option><option value="audio/wav">audio/wav</option><option value="audio/ogg">audio/ogg</option><option value="application/octet-stream">application/octet-stream</option></select>
+ </div>
+ <div class="card">
+  <h2>5. Optional documented API endpoint</h2>
+  <p class="muted">Only fill this in if Yarsa/eSewa gives you an API path and request format. The app does not guess proprietary commands.</p>
+  <label for="endpoint">Device HTTP endpoint</label><input id="endpoint" placeholder="http://192.168.1.50:8080/api/play">
+  <label for="sendType">Send content as</label><select id="sendType"><option value="audio">Selected audio file</option><option value="text">Announcement text (plain text)</option></select>
+  <label for="sendMime">Request Content-Type</label><select id="sendMime"><option value="audio/mpeg">audio/mpeg</option><option value="audio/wav">audio/wav</option><option value="text/plain; charset=utf-8">text/plain; charset=utf-8</option><option value="application/json">application/json</option><option value="application/octet-stream">application/octet-stream</option></select>
+  <div class="btns"><button id="send" class="warn">Send test request</button></div>
+  <div id="sendStatus" class="status">No request sent. Use only an endpoint documented for your exact AudiQR service/device.</div>
+ </div>
+</section>
+
+<div class="note"><b>Compatibility truth:</b> Yarsa publishes multiple AudiQR variants and different setup details. This project can check network reachability and send a user-configured HTTP request, but I could not verify a public local playback API shared by all AudiQR models. A reachable IP does not prove that the speaker accepts custom audio or text. Do not use this to alter payment settings.</div>
+<p class="footer">Runs locally in your browser. The Windows bridge listens only on 127.0.0.1. It does not scan the network automatically, change payment configuration, or send anything until you press the send button.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function base(){return $('bridge').value.trim().replace(/\/+$/,'')}
+async function api(path,opts={}){const r=await fetch(base()+path,opts);const data=await r.json().catch(()=>({error:'Bridge returned a non-JSON response'}));if(!r.ok)throw new Error(data.error||('HTTP '+r.status));return data}
+function show(id,msg,kind=''){const e=$(id);e.textContent=msg;e.className='status '+kind}
+$('bridgeCheck').onclick=async()=>{show('bridgeStatus','Checking local bridge…','wait');try{const x=await api('/api/health');show('bridgeStatus',`Bridge is running · version ${x.version} · ${x.message}`,'ok')}catch(e){show('bridgeStatus','Cannot reach local bridge. Start bridge.py or run start-bridge.bat. '+e.message,'bad')}};
+$('probe').onclick=async()=>{const ip=$('ip').value.trim();show('deviceStatus','Checking selected ports…','wait');try{const x=await api('/api/probe?ip='+encodeURIComponent(ip)+'&ports='+encodeURIComponent($('ports').value));const ports=x.open_ports.length?x.open_ports.join(', '):'none of the selected ports';show('deviceStatus',`IP ${x.ip} responded to network probe. Open TCP ports: ${ports}. This is network reachability only, not proof of AudiQR playback support.`,'ok')}catch(e){show('deviceStatus',e.message,'bad')}};
+let voices=[];
+function fillVoices(){voices=speechSynthesis.getVoices();const lang=$('language').value.toLowerCase();const found=voices.filter(v=>v.lang.toLowerCase()===lang||v.lang.toLowerCase().startsWith(lang.split('-')[0]));$('voice').innerHTML='';const arr=found.length?found:voices;if(!arr.length){$('voice').add(new Option('No system voices found',''));return}if(!found.length)$('voice').add(new Option('No matching language voice; other voices listed',''));arr.forEach(v=>$('voice').add(new Option(`${v.name} (${v.lang})`,v.name)))}
+speechSynthesis.onvoiceschanged=fillVoices;fillVoices();$('language').onchange=fillVoices;
+$('rate').oninput=()=> $('rateText').textContent=Number($('rate').value).toFixed(2)+'×';$('pitch').oninput=()=> $('pitchText').textContent=Number($('pitch').value).toFixed(2);
+$('speak').onclick=()=>{const t=$('message').value.trim();if(!t){show('ttsStatus','Enter text first.','bad');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=$('language').value;u.rate=Number($('rate').value);u.pitch=Number($('pitch').value);const v=voices.find(x=>x.name===$('voice').value);if(v)u.voice=v;u.onstart=()=>show('ttsStatus','Speaking on your laptop…','ok');u.onend=()=>show('ttsStatus','Preview finished.','ok');u.onerror=e=>show('ttsStatus','Speech error: '+e.error,'bad');speechSynthesis.speak(u)};
+$('pause').onclick=()=>speechSynthesis.pause();$('resume').onclick=()=>speechSynthesis.resume();$('stop').onclick=()=>{speechSynthesis.cancel();show('ttsStatus','Stopped.')};
+$('send').onclick=async()=>{const endpoint=$('endpoint').value.trim();if(!endpoint){show('sendStatus','Enter the documented device endpoint first.','bad');return}let body, mime=$('sendMime').value;
+ try{if($('sendType').value==='audio'){const f=$('audioFile').files[0];if(!f)throw new Error('Choose an audio file first.');const ab=await f.arrayBuffer();if(ab.byteLength>8*1024*1024)throw new Error('Audio file must be 8 MB or smaller.');let binary='';new Uint8Array(ab).forEach(b=>binary+=String.fromCharCode(b));body=btoa(binary)}else{body=btoa(unescape(encodeURIComponent($('message').value)))}show('sendStatus','Sending the explicitly configured request…','wait');const x=await api('/api/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:endpoint,content_type:mime,body_base64:body})});show('sendStatus',`Device endpoint replied with HTTP ${x.status}. Response: ${x.response||'(empty)'}`,'ok')}catch(e){show('sendStatus','Request failed: '+e.message,'bad')}};
+</script>
+</body></html>
